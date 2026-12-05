@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rights, Routes and Resources</title>
+<style>
+:root{
+  --navy:#0b2545; --navy-light:#13315c; --teal:#0d9488; --teal-light:#14b8a6;
+  --bg:#ffffff; --bg-soft:#f5f8fa; --text:#14213d; --muted:#5b6b82; --border:#e2e8f0;
+  --radius:14px; --shadow:0 4px 18px rgba(11,37,69,0.08);
+  --font-scale:1;
+}
+*{box-sizing:border-box;}
+html{font-size:calc(16px * var(--font-scale));}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
+body.contrast{ --navy:#000000; --navy-light:#001; --teal:#ffbf00; --teal-light:#ffd84d; --bg:#000000; --bg-soft:#0a0a0a; --text:#ffffff; --muted:#e5e5e5; --border:#444; }
+a{color:var(--teal);}
+button{font-family:inherit;cursor:pointer;}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;z-index:999;border-radius:0 0 8px 0;}
+.skip-link:focus{left:0;}
+
+/* NAV */
+header.site{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:var(--shadow);}
+.nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;letter-spacing:.2px;}
+.brand svg{flex-shrink:0;}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;}
+nav.links button{background:none;border:none;color:#dce6f2;padding:8px 12px;border-radius:8px;font-size:.92rem;font-weight:500;}
+nav.links button:hover, nav.links button.active{background:rgba(255,255,255,0.12);color:#fff;}
+.nav-tools{display:flex;align-items:center;gap:8px;}
+.nav-tools select, .nav-tools button.tool{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);color:#fff;border-radius:8px;padding:6px 10px;font-size:.85rem;}
+.points-chip{background:var(--teal);color:#fff;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:6px;}
+
+main{max-width:1200px;margin:0 auto;padding:0 20px 60px;}
+section{padding:48px 0;}
+h1,h2,h3{color:var(--navy);line-height:1.25;}
+body.contrast h1, body.contrast h2, body.contrast h3{color:#fff;}
+.eyebrow{color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.78rem;}
+.lead{color:var(--muted);font-size:1.05rem;max-width:720px;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:#fff;border-radius:0 0 28px 28px;padding:64px 20px;margin-bottom:8px;}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr;}}
+.hero h1{color:#fff;font-size:2.4rem;margin:0 0 14px;}
+.hero p{color:#cfe0ee;font-size:1.08rem;max-width:560px;}
+.hero-btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:.95rem;border:none;text-decoration:none;}
+.btn-primary{background:var(--teal);color:#fff;}
+.btn-primary:hover{background:var(--teal-light);}
+.btn-ghost{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.4);}
+.btn-ghost:hover{background:rgba(255,255,255,0.2);}
+.hero-emblem{display:flex;justify-content:center;}
+
+/* cards */
+.grid{display:grid;gap:20px;}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-4{grid-template-columns:repeat(4,1fr);}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:860px){.grid.cols-3,.grid.cols-4,.grid.cols-2{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.grid.cols-3,.grid.cols-4,.grid.cols-2{grid-template-columns:1fr;}}
+
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .15s ease, box-shadow .15s ease;}
+body.contrast .card{background:#111;border-color:#333;}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,37,69,0.14);}
+.card h3{margin:10px 0 6px;font-size:1.05rem;}
+.card p{color:var(--muted);font-size:.92rem;margin:0;}
+.icon-badge{width:44px;height:44px;border-radius:10px;background:rgba(13,148,136,0.12);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1.3rem;}
+
+.quick-card{cursor:pointer;}
+.quick-card:focus-visible, button:focus-visible, a:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+
+/* section header row */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:26px;}
+
+/* Rights accordion */
+.rights-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+.chip{border:1px solid var(--border);background:var(--bg-soft);padding:7px 14px;border-radius:999px;font-size:.85rem;color:var(--text);}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.right-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;background:var(--bg);}
+body.contrast .right-item{background:#111;border-color:#333;}
+.right-item summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--navy);}
+body.contrast .right-item summary{color:#fff;}
+.right-item summary::-webkit-details-marker{display:none;}
+.right-item .badge-cat{font-size:.72rem;background:rgba(13,148,136,.12);color:var(--teal);padding:3px 10px;border-radius:999px;font-weight:700;margin-right:10px;}
+.right-body{padding:0 20px 20px;color:var(--muted);font-size:.93rem;}
+.right-body h4{margin:14px 0 4px;color:var(--navy);font-size:.88rem;text-transform:uppercase;letter-spacing:.5px;}
+body.contrast .right-body h4{color:var(--teal-light);}
+.right-body ul{margin:4px 0;padding-left:20px;}
+.right-body a{font-size:.88rem;}
+
+/* quiz */
+.quiz-box{max-width:640px;margin:0 auto;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
+body.contrast .quiz-box{background:#111;}
+.progress-bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:18px;}
+.progress-fill{height:100%;background:var(--teal);transition:width .3s ease;}
+.quiz-opt{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:.95rem;}
+body.contrast .quiz-opt{background:#1a1a1a;color:#fff;}
+.quiz-opt:hover{border-color:var(--teal);}
+.quiz-opt.correct{background:#e4f8f1;border-color:#0d9488;color:#065f46;}
+.quiz-opt.wrong{background:#fdecec;border-color:#dc2626;color:#991b1b;}
+.quiz-explain{margin-top:14px;padding:14px;background:#fff;border-left:4px solid var(--teal);border-radius:8px;font-size:.9rem;}
+body.contrast .quiz-explain{background:#1a1a1a;}
+.quiz-topicbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+
+/* scenarios */
+.scenario-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:26px;max-width:720px;margin:0 auto;}
+body.contrast .scenario-box{background:#111;}
+.scenario-choice{display:block;width:100%;text-align:left;padding:14px 16px;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg);}
+body.contrast .scenario-choice{background:#1a1a1a;color:#fff;}
+.scenario-choice:hover{border-color:var(--teal);}
+
+/* resources */
+.filters-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.filters-row select,.filters-row input{padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.9rem;background:var(--bg);color:var(--text);}
+.resource-card{border:1px solid var(--border);border-radius:var(--radius);padding:18px;background:var(--bg);}
+body.contrast .resource-card{background:#111;}
+.resource-card h3{font-size:1rem;margin:0 0 6px;}
+.resource-card .tag{font-size:.72rem;background:rgba(13,148,136,.12);color:var(--teal);padding:2px 9px;border-radius:999px;margin-right:6px;}
+
+/* myth vs fact */
+.mvf-card{max-width:640px;margin:0 auto;text-align:center;}
+.mvf-statement{font-size:1.2rem;font-weight:600;background:var(--bg-soft);border-radius:var(--radius);padding:30px;margin-bottom:18px;border:1px solid var(--border);}
+body.contrast .mvf-statement{background:#111;}
+.mvf-btns{display:flex;gap:14px;justify-content:center;}
+.mvf-btn{padding:12px 28px;border-radius:10px;font-weight:700;border:2px solid var(--navy);background:none;color:var(--navy);}
+body.contrast .mvf-btn{color:#fff;border-color:#fff;}
+.mvf-btn.myth{border-color:#dc2626;color:#dc2626;}
+.mvf-btn.fact{border-color:#0d9488;color:#0d9488;}
+
+/* chatbot */
+.chat-shell{max-width:620px;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.chat-head{background:var(--navy);color:#fff;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:10px;}
+.chat-body{height:360px;overflow-y:auto;padding:16px;background:var(--bg-soft);display:flex;flex-direction:column;gap:10px;}
+body.contrast .chat-body{background:#0a0a0a;}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:.9rem;}
+.msg.bot{background:#fff;border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+body.contrast .msg.bot{background:#1a1a1a;}
+.msg.user{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+.chat-input-row{display:flex;border-top:1px solid var(--border);background:var(--bg);}
+.chat-input-row input{flex:1;border:none;padding:14px;font-size:.92rem;background:transparent;color:var(--text);}
+.chat-input-row input:focus{outline:none;}
+.chat-input-row button{background:var(--teal);color:#fff;border:none;padding:0 20px;font-weight:700;}
+.chat-note{font-size:.78rem;color:var(--muted);text-align:center;padding:8px 16px;background:var(--bg-soft);border-top:1px solid var(--border);}
+
+/* badges / gamification */
+.badge-row{display:flex;gap:14px;flex-wrap:wrap;}
+.badge-pill{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;text-align:center;}
+.badge-circle{width:60px;height:60px;border-radius:50%;background:var(--bg-soft);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.badge-pill.earned .badge-circle{background:linear-gradient(135deg,var(--teal),var(--navy));border:none;color:#fff;}
+.badge-pill span{font-size:.72rem;color:var(--muted);}
+
+footer.site{background:var(--navy);color:#cfe0ee;padding:40px 20px 24px;margin-top:40px;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;}
+@media (max-width:760px){.footer-inner{grid-template-columns:1fr 1fr;}}
+footer.site h4{color:#fff;font-size:.9rem;margin-bottom:10px;}
+footer.site ul{list-style:none;padding:0;margin:0;}
+footer.site li{margin-bottom:6px;font-size:.85rem;}
+footer.site a{color:#cfe0ee;text-decoration:none;}
+footer.site a:hover{text-decoration:underline;}
+.footer-bottom{max-width:1200px;margin:24px auto 0;border-top:1px solid rgba(255,255,255,0.15);padding-top:16px;font-size:.78rem;color:#9fb6cc;}
+
+.disclaimer-banner{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:12px 16px;font-size:.82rem;margin-bottom:24px;}
+body.contrast .disclaimer-banner{background:#1a1a1a;border-color:#ffbf00;color:#ffbf00;}
+
+.hidden{display:none !important;}
+.center-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;}
+.modal-box{background:var(--bg);border-radius:var(--radius);padding:28px;max-width:480px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+body.contrast .modal-box{background:#111;}
+.modal-box h3{margin-top:0;}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site">
+  <div class="nav-wrap">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#0d9488"/>
+        <path d="M24 8L24 40M14 14L34 14M10 20L18 20L14 30L10 20ZM30 20L38 20L34 30L30 20Z" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 20C14 24 17 26.5 14 30M34 20C34 24 31 26.5 34 30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span data-i18n="brand">Rights, Routes &amp; Resources</span>
+    </div>
+    <nav class="links" aria-label="Main navigation">
+      <button data-route="home" data-i18n="nav_home">Home</button>
+      <button data-route="rights" data-i18n="nav_rights">Know Your Rights</button>
+      <button data-route="quiz" data-i18n="nav_quiz">Quiz</button>
+      <button data-route="scenarios" data-i18n="nav_scenarios">Scenarios</button>
+      <button data-route="mvf" data-i18n="nav_mvf">Myth vs Fact</button>
+      <button data-route="resources" data-i18n="nav_resources">Legal Help</button>
+      <button data-route="assistant" data-i18n="nav_assistant">Rights Assistant</button>
+    </nav>
+    <div class="nav-tools">
+      <span class="points-chip" title="Your points">⭐ <span id="pointsDisplay">0</span></span>
+      <select id="langSelect" aria-label="Select language">
+        <option value="en">EN</option>
+        <option value="hi">हिं</option>
+        <option value="kn">ಕನ್ನಡ</option>
+      </select>
+      <button class="tool" id="fontDecrease" aria-label="Decrease font size">A-</button>
+      <button class="tool" id="fontIncrease" aria-label="Increase font size">A+</button>
+      <button class="tool" id="contrastToggle" aria-label="Toggle high contrast mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HOME -->
+  <div data-page="home">
+    <section class="hero" style="padding-top:56px;">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow" style="color:#5eead4;" data-i18n="hero_eyebrow">India · Rights &amp; Civic Awareness</p>
+          <h1 data-i18n="hero_title">Know Your Rights. Understand Your Power.</h1>
+          <p data-i18n="hero_sub">A free platform to help every Indian understand the Constitution, their legal rights, and where to turn when those rights are at risk — in English, Hindi and Kannada.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" data-route="rights" data-i18n="hero_btn1">Explore Your Rights</button>
+            <button class="btn btn-ghost" data-route="quiz" data-i18n="hero_btn2">Start Learning</button>
+          </div>
+        </div>
+        <div class="hero-emblem">
+          <svg width="220" height="220" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="100" cy="100" r="95" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 6"/>
+            <path d="M100 30V170M60 50H140M40 70L70 70L55 110L40 70ZM130 70L160 70L145 110L130 70Z" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 70C40 95 50 110 40 130M160 70C160 95 150 110 160 130" stroke="#ffffff" stroke-width="2.4" fill="none"/>
+            <rect x="80" y="160" width="40" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-i18n="quick_eyebrow">Get Started</p>
+          <h2 data-i18n="quick_title">Quick Access</h2>
+        </div>
+      </div>
+      <div class="grid cols-4">
+        <div class="card quick-card" tabindex="0" role="button" data-route="rights">
+          <div class="icon-badge">📖</div><h3 data-i18n="qa1_t">Know Your Rights</h3><p data-i18n="qa1_d">Fundamental Rights, Duties and everyday laws explained simply.</p>
+        </div>
+        <div class="card quick-card" tabindex="0" role="button" data-route="quiz">
+          <div class="icon-badge">🧠</div><h3 data-i18n="qa2_t">Test Your Knowledge</h3><p data-i18n="qa2_d">Interactive quizzes with instant feedback and scoring.</p>
+        </div>
+        <div class="card quick-card" tabindex="0" role="button" data-route="assistant">
+          <div class="icon-badge">💬</div><h3 data-i18n="qa3_t">Ask the Rights Assistant</h3><p data-i18n="qa3_d">A guided chat assistant for common legal questions.</p>
+        </div>
+        <div class="card quick-card" tabindex="0" role="button" data-route="resources">
+          <div class="icon-badge">⚖️</div><h3 data-i18n="qa4_t">Find Legal Help</h3><p data-i18n="qa4_d">Verified government and legal-aid resources near you.</p>
+        </div>
+        <div class="card quick-card" tabindex="0" role="button" data-route="scenarios">
+          <div class="icon-badge">🧭</div><h3 data-i18n="qa5_t">Real-Life Scenarios</h3><p data-i18n="qa5_d">"What Would You Do?" — explore situations and your options.</p>
+        </div>
+        <div class="card quick-card" tabindex="0" role="button" data-route="mvf">
+          <div class="icon-badge">🔍</div><h3 data-i18n="qa6_t">Myth vs Fact</h3><p data-i18n="qa6_d">Test common misconceptions about Indian law.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="why_eyebrow">Why It Matters</p><h2 data-i18n="why_title">Why Knowing Your Rights Matters</h2></div></div>
+      <div class="grid cols-3">
+        <div class="card"><div class="icon-badge">🛡️</div><h3 data-i18n="why1_t">Protection</h3><p data-i18n="why1_d">Rights are only useful if you know they exist — awareness is the first line of defence against exploitation.</p></div>
+        <div class="card"><div class="icon-badge">🗳️</div><h3 data-i18n="why2_t">Participation</h3><p data-i18n="why2_d">An informed citizen can engage meaningfully with democracy, governance and public institutions.</p></div>
+        <div class="card"><div class="icon-badge">🤝</div><h3 data-i18n="why3_t">Access to Justice</h3><p data-i18n="why3_d">Knowing where to go — legal aid, consumer forums, cybercrime portals — turns a right into a remedy.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="feat_eyebrow">Featured</p><h2 data-i18n="feat_title">Featured Fundamental Rights</h2></div>
+        <button class="btn btn-primary" data-route="rights" data-i18n="feat_btn">See all rights</button>
+      </div>
+      <div class="grid cols-3" id="featuredRights"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="daily_eyebrow">Daily Habit</p><h2 data-i18n="daily_title">Daily Awareness Challenge</h2></div></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h3 id="dailyQ" style="margin-top:0;"></h3>
+          <div id="dailyOpts" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+          <p id="dailyResult" style="margin-top:10px;font-weight:600;"></p>
+        </div>
+        <div class="icon-badge" style="width:60px;height:60px;font-size:1.8rem;">🔥</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="gov_eyebrow">Government Resources</p><h2 data-i18n="gov_title">Featured Government Resources</h2></div></div>
+      <div class="grid cols-4" id="featuredResources"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="how_eyebrow">Process</p><h2 data-i18n="how_title">How the Platform Works</h2></div></div>
+      <div class="grid cols-4">
+        <div class="card"><div class="icon-badge">1️⃣</div><h3 data-i18n="how1_t">Learn</h3><p data-i18n="how1_d">Read plain-language explanations of your rights and duties.</p></div>
+        <div class="card"><div class="icon-badge">2️⃣</div><h3 data-i18n="how2_t">Practice</h3><p data-i18n="how2_d">Test yourself with quizzes and real-life scenarios.</p></div>
+        <div class="card"><div class="icon-badge">3️⃣</div><h3 data-i18n="how3_t">Ask</h3><p data-i18n="how3_d">Use the Rights Assistant for quick, guided answers.</p></div>
+        <div class="card"><div class="icon-badge">4️⃣</div><h3 data-i18n="how4_t">Act</h3><p data-i18n="how4_d">Find verified legal-aid and government resources to take the next step.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHTS -->
+  <div data-page="rights" class="hidden">
+    <section style="padding-top:36px;">
+      <p class="eyebrow" data-i18n="rights_eyebrow">Educational Library</p>
+      <h1 data-i18n="rights_title">Know Your Rights</h1>
+      <p class="lead" data-i18n="rights_sub">Beginner-friendly explanations of India's constitutional rights, duties and key protective laws. This is general legal information, not a substitute for professional legal advice.</p>
+      <div class="rights-filter" id="rightsFilter"></div>
+      <div id="rightsList"></div>
+    </section>
+  </div>
+
+  <!-- QUIZ -->
+  <div data-page="quiz" class="hidden">
+    <section style="padding-top:36px;">
+      <p class="eyebrow" data-i18n="quiz_eyebrow">Test Yourself</p>
+      <h1 data-i18n="quiz_title">Rights &amp; Constitution Quiz</h1>
+      <p class="lead" data-i18n="quiz_sub">Choose a topic, answer at your own pace, and get an explanation after every question.</p>
+      <div class="quiz-topicbar" id="quizTopicBar"></div>
+      <div id="quizArea"></div>
+    </section>
+  </div>
+
+  <!-- SCENARIOS -->
+  <div data-page="scenarios" class="hidden">
+    <section style="padding-top:36px;">
+      <p class="eyebrow" data-i18n="scen_eyebrow">What Would You Do?</p>
+      <h1 data-i18n="scen_title">Real-Life Scenarios</h1>
+      <p class="lead" data-i18n="scen_sub">Walk through realistic situations and see which rights and remedies apply to you.</p>
+      <div class="grid cols-3" id="scenarioList" style="margin-bottom:28px;"></div>
+      <div id="scenarioPlayer"></div>
+    </section>
+  </div>
+
+  <!-- MYTH VS FACT -->
+  <div data-page="mvf" class="hidden">
+    <section style="padding-top:36px;">
+      <p class="eyebrow" data-i18n="mvf_eyebrow">Myth Busting</p>
+      <h1 data-i18n="mvf_title">Myth vs Fact</h1>
+      <p class="lead" data-i18n="mvf_sub" style="text-align:center;margin:0 auto 30px;">Decide whether each statement is a myth or a fact.</p>
+      <div class="mvf-card" id="mvfCard"></div>
+    </section>
+  </div>
+
+  <!-- RESOURCES -->
+  <div data-page="resources" class="hidden">
+    <section style="padding-top:36px;">
+      <p class="eyebrow" data-i18n="res_eyebrow">Directory</p>
+      <h1 data-i18n="res_title">Find Legal Help &amp; Resources</h1>
+      <p class="lead" data-i18n="res_sub">Verified national and state-level government and legal-aid resources. We never invent contact details — if something isn't officially confirmed, we say so.</p>
+      <div class="filters-row">
+        <input type="text" id="resSearch" placeholder="Search resources..." aria-label="Search resources"/>
+        <select id="resCategory" aria-label="Filter by category"></select>
+        <select id="resState" aria-label="Filter by state"></select>
+      </div>
+      <div class="grid cols-2" id="resourceList"></div>
+    </section>
+  </div>
+
+  <!-- ASSISTANT -->
+  <div data-page="assistant" class="hidden">
+    <section style="padding-top:36px;">
+      <p class="eyebrow" data-i18n="asst_eyebrow">Guided Chat</p>
+      <h1 data-i18n="asst_title">Rights Assistant</h1>
+      <div class="disclaimer-banner" data-i18n="asst_disclaimer">⚠️ This assistant gives general legal information only, not professional legal advice. It currently runs on pre-written guided answers — it is not connected to a live AI model. See the note below on how to connect one.</div>
+      <div class="chat-shell">
+        <div class="chat-head">💬 <span data-i18n="asst_head">Rights Assistant (Demo Mode)</span></div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Ask about consumer rights, cyber safety, labour law..." aria-label="Type your question"/>
+          <button id="chatSend" data-i18n="asst_send">Send</button>
+        </div>
+        <div class="chat-note" id="chatNote"></div>
+      </div>
+      <div class="card" style="max-width:620px;margin:26px auto 0;">
+        <h3 data-i18n="asst_connect_t">Connecting a real AI model</h3>
+        <p data-i18n="asst_connect_d" style="font-size:.88rem;">To turn this into a live AI assistant: 1) choose a provider (for example Anthropic's Claude API), 2) store the API key only on a server/back end — never in this front-end code, 3) build a small server endpoint that forwards the user's question plus trusted source material to the model, 4) have this chat UI call that endpoint instead of the built-in demo answers, 5) keep the "not legal advice" disclaimer and source citations in every response.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <div class="brand" style="color:#fff;margin-bottom:10px;">Rights, Routes &amp; Resources</div>
+      <p style="font-size:.85rem;max-width:320px;" data-i18n="footer_about">A civic-awareness platform helping people across India understand their constitutional rights and find reliable public resources.</p>
+    </div>
+    <div><h4 data-i18n="footer_h1">About</h4><ul><li><a href="#" data-modal="about" data-i18n="footer_about_link">About Us</a></li><li><a href="#" data-modal="contact" data-i18n="footer_contact_link">Contact</a></li></ul></div>
+    <div><h4 data-i18n="footer_h2">Legal</h4><ul><li><a href="#" data-modal="privacy" data-i18n="footer_privacy_link">Privacy Policy</a></li><li><a href="#" data-modal="disclaimer" data-i18n="footer_disclaimer_link">Disclaimer</a></li></ul></div>
+    <div><h4 data-i18n="footer_h3">Explore</h4><ul>
+      <li><button data-route="rights" style="background:none;border:none;color:#cfe0ee;padding:0;font-size:.85rem;cursor:pointer;" data-i18n="nav_rights">Know Your Rights</button></li>
+      <li><button data-route="resources" style="background:none;border:none;color:#cfe0ee;padding:0;font-size:.85rem;cursor:pointer;" data-i18n="nav_resources">Legal Help</button></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 Rights, Routes &amp; Resources. <span data-i18n="footer_note">General awareness platform — not a substitute for professional legal advice.</span></div>
+</footer>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ======================= DATA ======================= */
+const RIGHTS = [
+  {id:'equality',cat:'fundamental',title:'Right to Equality',articles:'Articles 14–18',body:'Guarantees equality before the law and equal protection of laws; prohibits discrimination on grounds of religion, race, caste, sex or place of birth; ensures equality of opportunity in public employment; and abolishes untouchability and titles.',examples:'A government job application cannot reject you solely because of your caste or religion. Public spaces like parks and wells must be open to all.',why:'This is the foundation of a non-discriminatory society — without it, other rights can be applied unequally.',steps:'Approach the appropriate court (High Court under Article 226 or Supreme Court under Article 32) for violation of fundamental rights, or file a complaint with the National/State Human Rights Commission.'},
+  {id:'freedom',cat:'fundamental',title:'Right to Freedom',articles:'Articles 19–22',body:'Covers freedom of speech and expression, assembly, association, movement, residence and profession, subject to reasonable restrictions; also protects against arbitrary arrest and detention, and guarantees protection in respect of conviction for offences.',examples:'You can peacefully protest or publish an opinion, but restrictions can apply for public order, decency or security of the state.',why:'These freedoms allow citizens to express dissent, organise and move freely — essential to a functioning democracy.',steps:'If arrested, you have the right to be informed of the grounds of arrest and to consult a lawyer of your choice; approach a magistrate or the High Court if these are denied.'},
+  {id:'exploitation',cat:'fundamental',title:'Right Against Exploitation',articles:'Articles 23–24',body:'Prohibits trafficking in human beings and forced labour (begar), and bans employment of children below 14 years in hazardous occupations such as factories and mines.',examples:'Bonded labour and child labour in hazardous industries are constitutionally prohibited and criminally punishable.',why:'Protects the most vulnerable — including children and economically weaker groups — from exploitation.',steps:'Report child labour or bonded labour to the local labour department, police, or Childline (1098).'},
+  {id:'religion',cat:'fundamental',title:'Right to Freedom of Religion',articles:'Articles 25–28',body:'Guarantees freedom of conscience and the right to freely profess, practise and propagate religion, subject to public order, morality and health; also covers freedom to manage religious affairs and freedom from religious instruction in state-funded institutions.',examples:'You can practise, change or not practise a religion without state interference, within reasonable limits.',why:'India\'s secular character depends on protecting individual belief and religious institutions equally.',steps:'Violations can be challenged before the High Court or Supreme Court as a fundamental rights matter.'},
+  {id:'cultural',cat:'fundamental',title:'Cultural and Educational Rights',articles:'Articles 29–30',body:'Protects the right of any section of citizens to conserve its distinct language, script or culture, and gives minorities the right to establish and administer educational institutions of their choice.',examples:'A linguistic minority can run its own schools and preserve its language in the curriculum.',why:'Protects India\'s diversity by preventing forced cultural assimilation.',steps:'Educational institutions denied recognition unfairly can approach the relevant High Court.'},
+  {id:'remedies',cat:'fundamental',title:'Right to Constitutional Remedies',articles:'Article 32',body:'Allows any person to move the Supreme Court directly for enforcement of fundamental rights, through writs such as habeas corpus, mandamus, prohibition, quo warranto and certiorari. Dr. B. R. Ambedkar called this the "heart and soul" of the Constitution.',examples:'If a fundamental right is violated, you (or in some cases, someone acting on your behalf) can petition the Supreme Court or High Court directly.',why:'Turns rights from statements of intent into enforceable guarantees.',steps:'File a writ petition under Article 32 (Supreme Court) or Article 226 (High Court); public interest litigation (PIL) is also commonly used.'},
+  {id:'duties',cat:'duties',title:'Fundamental Duties',articles:'Article 51A',body:'Eleven duties added by the 42nd Amendment (1976), including respecting the Constitution and national symbols, upholding sovereignty and integrity, promoting harmony, protecting the environment, and developing scientific temper. These are moral obligations, generally not directly enforceable in court.',examples:'Protecting public property, not engaging in violence, and safeguarding the environment are everyday applications.',why:'Duties balance rights by reminding citizens of their responsibilities to the nation and each other.',steps:'Not separately enforceable in most cases, but courts have referenced them while interpreting other laws.'},
+  {id:'consumer',cat:'laws',title:'Consumer Rights',articles:'Consumer Protection Act, 2019',body:'Protects buyers of goods and services against unfair trade practices, defective products and deficient services. Establishes Consumer Disputes Redressal Commissions at district, state and national levels, and the Central Consumer Protection Authority (CCPA).',examples:'If you receive a defective product or are overcharged, you can file a complaint for refund, replacement or compensation.',why:'Gives ordinary consumers a fast, low-cost forum to seek redress against businesses.',steps:'File a complaint with the National Consumer Helpline (1915) or on the e-daakhil portal, or approach the relevant Consumer Disputes Redressal Commission.'},
+  {id:'women',cat:'laws',title:"Women's Rights",articles:'Articles 14–15(3), Various Acts',body:'Special constitutional provisions permit affirmative action for women. Key laws include the Protection of Women from Domestic Violence Act (2005), the Sexual Harassment of Women at Workplace Act (POSH, 2013), and dowry prohibition laws.',examples:'Workplaces with 10+ employees must have an Internal Complaints Committee under the POSH Act.',why:'Addresses structural inequalities women have historically faced in society and the workplace.',steps:'Contact the Women Helpline (181), the National Commission for Women, or the local police/Internal Complaints Committee.'},
+  {id:'children',cat:'laws',title:"Children's Rights",articles:'Article 21A, POCSO, JJ Act',body:'Article 21A guarantees free and compulsory education for children aged 6–14. The POCSO Act (2012) protects children from sexual offences, and the Juvenile Justice Act governs care, protection and justice for children in conflict with the law.',examples:'A child cannot legally be denied admission to a government school on grounds of inability to pay.',why:'Children need distinct legal protection given their vulnerability and dependency on adults.',steps:'Report child abuse or neglect to Childline (1098) or the local Child Welfare Committee.'},
+  {id:'labour',cat:'laws',title:'Labour Rights',articles:'Labour Codes, Minimum Wages Act',body:'Covers rights to minimum wages, safe working conditions, social security, and protection from unfair dismissal, now largely consolidated under India\'s four Labour Codes (Wages; Industrial Relations; Social Security; Occupational Safety, Health and Working Conditions).',examples:'Employers must pay at least the notified minimum wage and cannot force excessive unpaid overtime.',why:'Balances the power between employers and workers, especially in the unorganised sector.',steps:'Approach the local Labour Commissioner\'s office or Labour Court for disputes over wages or working conditions.'},
+  {id:'cyber',cat:'laws',title:'Cyber Safety and Digital Rights',articles:'IT Act, 2000 (amended)',body:'The Information Technology Act penalises offences like identity theft, hacking, cyberstalking and publishing obscene material online, and provides a framework for electronic records and digital signatures.',examples:'Online financial fraud, impersonation or harassment can be reported through the national cybercrime portal.',why:'As life moves online, legal protection against digital harm is essential.',steps:'Report immediately on cybercrime.gov.in or call the Cybercrime Helpline 1930; preserve screenshots and transaction records as evidence.'},
+  {id:'environment',cat:'laws',title:'Environmental Rights',articles:'Article 21, 48A, 51A(g), Environment Protection Act 1986',body:'The right to a healthy environment has been read by courts into the right to life (Article 21). Article 48A directs the state to protect the environment, while Article 51A(g) makes it a citizen\'s duty. Statutory protection comes mainly from the Environment (Protection) Act, 1986.',examples:'Communities have used courts to challenge projects causing severe pollution or deforestation.',why:'Links environmental protection directly to the right to life and dignity.',steps:'File a complaint with the State Pollution Control Board or approach the National Green Tribunal (NGT) for environmental disputes.'},
+];
+
+const CATS = [
+  {id:'all', label:'All Topics'},
+  {id:'fundamental', label:'Fundamental Rights'},
+  {id:'duties', label:'Fundamental Duties'},
+  {id:'laws', label:'Key Laws & Protections'},
+];
+
+const RESOURCES = [
+  {name:'National Legal Services Authority (NALSA)', cat:'Legal Aid', state:'National', desc:'Apex statutory body providing free legal aid and legal awareness nationwide under the Legal Services Authorities Act, 1987.', eligibility:'Free legal aid for eligible categories including women, children, SC/ST, persons with disabilities and those with limited income.', link:'https://nalsa.gov.in'},
+  {name:'State Legal Services Authority (SLSA)', cat:'Legal Aid', state:'All States', desc:'State-level bodies under NALSA coordinating legal aid clinics, Lok Adalats and para-legal volunteer networks.', eligibility:'Varies by state; generally mirrors NALSA eligibility categories.', link:'https://nalsa.gov.in/about-us/slsa'},
+  {name:'District Legal Services Authority (DLSA)', cat:'Legal Aid', state:'All States', desc:'District-level legal aid offices, often located at district court complexes, offering free legal advice and representation.', eligibility:'Same eligibility criteria as NALSA; applies at the district level.', link:'https://nalsa.gov.in'},
+  {name:'National Consumer Helpline', cat:'Consumer', state:'National', desc:'Toll-free helpline and online portal for consumer complaints against businesses and service providers.', eligibility:'Open to all consumers in India.', link:'https://consumerhelpline.gov.in'},
+  {name:'National Cyber Crime Reporting Portal', cat:'Cyber Safety', state:'National', desc:'Official portal to report cybercrimes including financial fraud, hacking and online harassment.', eligibility:'Open to all; especially urgent for financial fraud (report within hours for best recovery chances).', link:'https://cybercrime.gov.in'},
+  {name:'Cyber Crime Helpline', cat:'Cyber Safety', state:'National', desc:'National helpline number for reporting cyber fraud, particularly financial fraud, for immediate assistance.', eligibility:'Open to all.', link:'https://cybercrime.gov.in', phoneNote:'Dial 1930'},
+  {name:'Women Helpline', cat:"Women's Support", state:'National', desc:'24x7 national helpline for women facing violence or in distress.', eligibility:'Open to all women in India.', link:'https://wcd.nic.in', phoneNote:'Dial 181'},
+  {name:'National Commission for Women (NCW)', cat:"Women's Support", state:'National', desc:'Statutory body that reviews legal safeguards for women and addresses complaints of rights violations.', eligibility:'Open to all women; complaints can be filed online.', link:'https://ncw.nic.in'},
+  {name:'Childline India (1098)', cat:"Children's Support", state:'National', desc:'24-hour emergency phone outreach service for children in need of care and protection.', eligibility:'For any child in distress, or anyone reporting on behalf of a child.', link:'https://childlineindia.org', phoneNote:'Dial 1098'},
+  {name:'e-daakhil Portal', cat:'Consumer', state:'National', desc:'Online portal to file consumer complaints directly with Consumer Disputes Redressal Commissions.', eligibility:'Open to consumers with a grievance against a seller or service provider.', link:'https://edaakhil.nic.in'},
+  {name:'National Human Rights Commission (NHRC)', cat:'Human Rights', state:'National', desc:'Statutory body investigating complaints of human rights violations by public servants or authorities.', eligibility:'Open to any individual alleging a human rights violation.', link:'https://nhrc.nic.in'},
+  {name:'India Code Portal', cat:'Government Services', state:'National', desc:'Official repository of all central and state legislation in India, maintained by the Ministry of Law and Justice.', eligibility:'Open reference resource for anyone.', link:'https://www.indiacode.nic.in'},
+];
+
+const QUIZ_TOPICS = {
+  constitution: {label:'Constitution Basics', questions:[
+    {q:'Which Article of the Constitution is called its "heart and soul" by Dr. B. R. Ambedkar?', opts:['Article 14','Article 19','Article 32','Article 21'], answer:2, explain:'Article 32 provides the Right to Constitutional Remedies, allowing citizens to directly approach the Supreme Court to enforce fundamental rights.'},
+    {q:'How many Fundamental Duties are currently listed under Article 51A?', opts:['6','10','11','12'], answer:2, explain:'The 42nd Amendment (1976) originally added 10 duties; an 11th was added later by the 86th Amendment (2002), relating to education.'},
+    {q:'Which part of the Constitution contains the Directive Principles of State Policy?', opts:['Part III','Part IV','Part V','Part II'], answer:1, explain:'Part IV (Articles 36–51) contains the Directive Principles, which guide governance but are not directly enforceable in court.'},
+  ]},
+  rights: {label:'Fundamental Rights', questions:[
+    {q:'Which Article abolishes untouchability?', opts:['Article 15','Article 17','Article 18','Article 21'], answer:1, explain:'Article 17 abolishes untouchability in any form and makes its practice a punishable offence.'},
+    {q:'Under what age is employment in hazardous occupations constitutionally prohibited for children?', opts:['12','14','16','18'], answer:1, explain:'Article 24 prohibits employing children below 14 years in factories, mines or other hazardous work.'},
+    {q:'Which writ is used to produce a detained person before a court?', opts:['Mandamus','Certiorari','Habeas Corpus','Quo Warranto'], answer:2, explain:'Habeas Corpus ("you shall have the body") compels production of a detained person to examine the legality of the detention.'},
+  ]},
+  consumer: {label:'Consumer Protection', questions:[
+    {q:'Which law primarily governs consumer protection in India today?', opts:['Sale of Goods Act, 1930','Consumer Protection Act, 2019','Indian Contract Act, 1872','Competition Act, 2002'], answer:1, explain:'The Consumer Protection Act, 2019 replaced the 1986 Act and introduced the CCPA and e-filing mechanisms.'},
+    {q:'What is the toll-free number for the National Consumer Helpline?', opts:['1098','181','1915','1930'], answer:2, explain:'1915 is the National Consumer Helpline number for consumer grievances.'},
+  ]},
+  cyber: {label:'Cyber Safety', questions:[
+    {q:'Which portal is used to report cybercrime in India?', opts:['digitalindia.gov.in','cybercrime.gov.in','mygov.in','indiacode.nic.in'], answer:1, explain:'cybercrime.gov.in is the official national portal for reporting all types of cybercrime.'},
+    {q:'What is the national cybercrime helpline number?', opts:['100','1098','1930','181'], answer:2, explain:'1930 is the dedicated helpline for reporting cyber financial fraud quickly.'},
+  ]},
+};
+
+const MVF = [
+  {statement:'Police must always register an FIR for a cognizable offence if you ask them to.', isFact:true, explain:'Under Section 154 of the CrPC (and corresponding provisions in newer criminal law), registering an FIR for a cognizable offence is mandatory; refusal can be challenged before a Superintendent of Police or Magistrate.'},
+  {statement:'You must pay a bribe if a government official refuses to process your paperwork otherwise.', isFact:false, explain:'This is a myth and a crime. Demanding or paying a bribe is an offence under the Prevention of Corruption Act. Such demands can be reported to the relevant Anti-Corruption Bureau or Lokayukta.'},
+  {statement:'A consumer complaint can only be filed if the product was purchased very recently.', isFact:false, explain:'Myth. Consumer complaints generally must be filed within 2 years of the cause of action arising, not necessarily right after purchase, under the Consumer Protection Act.'},
+  {statement:'Minors (under 18) cannot be held fully criminally liable the same way as adults in India.', isFact:true, explain:'Fact — the Juvenile Justice Act provides a separate framework for children in conflict with the law, focused on rehabilitation, with limited exceptions for serious/heinous offences by 16–18 year-olds.'},
+  {statement:'Workplace sexual harassment law (POSH) only applies to women working in offices, not factories or field jobs.', isFact:false, explain:'Myth. The POSH Act, 2013 applies to workplaces broadly — organised and unorganised sectors — wherever women are employed or visiting in a work capacity.'},
+];
+
+const SCENARIOS = [
+  {id:'defective', title:'You purchased a defective product', icon:'📦',
+    steps:[
+      {situation:'You bought a blender online. It stopped working within a week and the seller refuses a refund.', choices:[
+        {text:'Accept it and move on', feedback:'You\'re not required to simply accept a defective product — Indian consumer law gives you a route to a refund, replacement or compensation.'},
+        {text:'File a complaint with the National Consumer Helpline / e-daakhil', feedback:'Good move. Under the Consumer Protection Act, 2019, you can seek redress for defective goods or deficient service through the Consumer Helpline (1915) or the e-daakhil portal.', rights:'Consumer Rights — Consumer Protection Act, 2019'},
+      ]}
+    ]},
+  {id:'scam', title:'You encounter an online scam', icon:'💻', steps:[
+    {situation:'You receive a message claiming you\'ve won a prize and asking for your bank OTP to "release the funds".', choices:[
+      {text:'Share the OTP to see what happens', feedback:'Never share an OTP with anyone — legitimate organisations never ask for it. This is a classic phishing scam.'},
+      {text:'Do not share the OTP and report it on cybercrime.gov.in', feedback:'Correct. Report immediately on the National Cyber Crime Reporting Portal or call the Cyber Crime Helpline 1930 — speed matters for recovering funds.', rights:'Cyber Safety — Information Technology Act, 2000'},
+    ]}
+  ]},
+  {id:'workplace', title:'You face workplace discrimination', icon:'🏢', steps:[
+    {situation:'A colleague is denied a promotion and told directly it is "because of her gender".', choices:[
+      {text:'Stay quiet since it\'s the manager\'s decision', feedback:'Discriminatory decisions based on gender can be legally challenged — silence isn\'t the only option.'},
+      {text:'Raise it with HR / Internal Committee and document the statement', feedback:'Right approach. Gender-based discrimination in employment can be challenged under constitutional equality guarantees and workplace policies; keeping records helps build a case.', rights:'Right to Equality — Articles 14–16; Women\'s workplace protections'},
+    ]}
+  ]},
+  {id:'childrights', title:'You notice a violation of children\'s rights', icon:'🧒', steps:[
+    {situation:'You see a child working in hazardous conditions at a construction site instead of attending school.', choices:[
+      {text:'Assume it\'s a family decision and not your business', feedback:'Child labour in hazardous work is illegal regardless of family circumstances — it can and should be reported.'},
+      {text:'Report it to Childline (1098) or local labour authorities', feedback:'Correct. Article 24 and child labour laws prohibit hazardous work for children under 14; Childline (1098) and labour departments can intervene.', rights:'Right Against Exploitation — Article 24'},
+    ]}
+  ]},
+  {id:'citizen', title:'You want to understand your rights as a citizen', icon:'🧑‍⚖️', steps:[
+    {situation:'You\'re stopped and questioned by police without being told why.', choices:[
+      {text:'Comply silently without asking anything', feedback:'You\'re entitled to ask for the grounds of any detention — you don\'t have to simply accept unexplained action.'},
+      {text:'Politely ask for the reason and request identification', feedback:'Correct. You have the right to know the grounds of arrest/detention (Article 22) and to verify the identity of the officer involved.', rights:'Right to Freedom — Article 22'},
+    ]}
+  ]},
+];
+
+/* ======================= i18n ======================= */
+const I18N = {
+  en: {
+    brand:"Rights, Routes & Resources", nav_home:"Home", nav_rights:"Know Your Rights", nav_quiz:"Quiz", nav_scenarios:"Scenarios", nav_mvf:"Myth vs Fact", nav_resources:"Legal Help", nav_assistant:"Rights Assistant",
+    hero_eyebrow:"India · Rights & Civic Awareness", hero_title:"Know Your Rights. Understand Your Power.", hero_sub:"A free platform to help every Indian understand the Constitution, their legal rights, and where to turn when those rights are at risk — in English, Hindi and Kannada.", hero_btn1:"Explore Your Rights", hero_btn2:"Start Learning",
+    quick_eyebrow:"Get Started", quick_title:"Quick Access",
+    qa1_t:"Know Your Rights", qa1_d:"Fundamental Rights, Duties and everyday laws explained simply.",
+    qa2_t:"Test Your Knowledge", qa2_d:"Interactive quizzes with instant feedback and scoring.",
+    qa3_t:"Ask the Rights Assistant", qa3_d:"A guided chat assistant for common legal questions.",
+    qa4_t:"Find Legal Help", qa4_d:"Verified government and legal-aid resources near you.",
+    qa5_t:"Real-Life Scenarios", qa5_d:"\"What Would You Do?\" — explore situations and your options.",
+    qa6_t:"Myth vs Fact", qa6_d:"Test common misconceptions about Indian law.",
+    why_eyebrow:"Why It Matters", why_title:"Why Knowing Your Rights Matters",
+    why1_t:"Protection", why1_d:"Rights are only useful if you know they exist — awareness is the first line of defence against exploitation.",
+    why2_t:"Participation", why2_d:"An informed citizen can engage meaningfully with democracy, governance and public institutions.",
+    why3_t:"Access to Justice", why3_d:"Knowing where to go — legal aid, consumer forums, cybercrime portals — turns a right into a remedy.",
+    feat_eyebrow:"Featured", feat_title:"Featured Fundamental Rights", feat_btn:"See all rights",
+    daily_eyebrow:"Daily Habit", daily_title:"Daily Awareness Challenge",
+    gov_eyebrow:"Government Resources", gov_title:"Featured Government Resources",
+    how_eyebrow:"Process", how_title:"How the Platform Works",
+    how1_t:"Learn", how1_d:"Read plain-language explanations of your rights and duties.",
+    how2_t:"Practice", how2_d:"Test yourself with quizzes and real-life scenarios.",
+    how3_t:"Ask", how3_d:"Use the Rights Assistant for quick, guided answers.",
+    how4_t:"Act", how4_d:"Find verified legal-aid and government resources to take the next step.",
+    rights_eyebrow:"Educational Library", rights_title:"Know Your Rights", rights_sub:"Beginner-friendly explanations of India's constitutional rights, duties and key protective laws. This is general legal information, not a substitute for professional legal advice.",
+    quiz_eyebrow:"Test Yourself", quiz_title:"Rights & Constitution Quiz", quiz_sub:"Choose a topic, answer at your own pace, and get an explanation after every question.",
+    scen_eyebrow:"What Would You Do?", scen_title:"Real-Life Scenarios", scen_sub:"Walk through realistic situations and see which rights and remedies apply to you.",
+    mvf_eyebrow:"Myth Busting", mvf_title:"Myth vs Fact", mvf_sub:"Decide whether each statement is a myth or a fact.",
+    res_eyebrow:"Directory", res_title:"Find Legal Help & Resources", res_sub:"Verified national and state-level government and legal-aid resources. We never invent contact details — if something isn't officially confirmed, we say so.",
+    asst_eyebrow:"Guided Chat", asst_title:"Rights Assistant", asst_head:"Rights Assistant (Demo Mode)", asst_send:"Send",
+    asst_disclaimer:"⚠️ This assistant gives general legal information only, not professional legal advice. It currently runs on pre-written guided answers — it is not connected to a live AI model. See the note below on how to connect one.",
+    asst_connect_t:"Connecting a real AI model",
+    asst_connect_d:"To turn this into a live AI assistant: 1) choose a provider (for example Anthropic's Claude API), 2) store the API key only on a server/back end — never in this front-end code, 3) build a small server endpoint that forwards the user's question plus trusted source material to the model, 4) have this chat UI call that endpoint instead of the built-in demo answers, 5) keep the \"not legal advice\" disclaimer and source citations in every response.",
+    footer_about:"A civic-awareness platform helping people across India understand their constitutional rights and find reliable public resources.",
+    footer_h1:"About", footer_about_link:"About Us", footer_contact_link:"Contact",
+    footer_h2:"Legal", footer_privacy_link:"Privacy Policy", footer_disclaimer_link:"Disclaimer",
+    footer_h3:"Explore", footer_note:"General awareness platform — not a substitute for professional legal advice.",
+  },
+  hi: {
+    brand:"राइट्स, रूट्स एंड रिसोर्सेज़", nav_home:"होम", nav_rights:"अपने अधिकार जानें", nav_quiz:"प्रश्नोत्तरी", nav_scenarios:"परिदृश्य", nav_mvf:"मिथक बनाम तथ्य", nav_resources:"कानूनी सहायता", nav_assistant:"राइट्स असिस्टेंट",
+    hero_eyebrow:"भारत · अधिकार एवं नागरिक जागरूकता", hero_title:"अपने अधिकार जानें। अपनी शक्ति समझें।", hero_sub:"हर भारतीय को संविधान, अपने कानूनी अधिकारों और सही सहायता तक पहुँचने में मदद करने वाला एक निःशुल्क मंच — अंग्रेज़ी, हिंदी और कन्नड़ में।", hero_btn1:"अपने अधिकार देखें", hero_btn2:"सीखना शुरू करें",
+    quick_eyebrow:"शुरू करें", quick_title:"त्वरित पहुँच",
+    qa1_t:"अपने अधिकार जानें", qa1_d:"मौलिक अधिकार, कर्तव्य और रोज़मर्रा के कानून सरल भाषा में।",
+    qa2_t:"अपना ज्ञान परखें", qa2_d:"तुरंत फीडबैक और स्कोरिंग के साथ इंटरैक्टिव प्रश्नोत्तरी।",
+    qa3_t:"राइट्स असिस्टेंट से पूछें", qa3_d:"सामान्य कानूनी प्रश्नों के लिए एक निर्देशित चैट सहायक।",
+    qa4_t:"कानूनी सहायता खोजें", qa4_d:"आपके आस-पास सत्यापित सरकारी और कानूनी सहायता संसाधन।",
+    qa5_t:"वास्तविक जीवन के परिदृश्य", qa5_d:"\"आप क्या करेंगे?\" — परिस्थितियाँ और विकल्प जानें।",
+    qa6_t:"मिथक बनाम तथ्य", qa6_d:"भारतीय कानून की आम भ्रांतियों को परखें।",
+    why_eyebrow:"यह क्यों महत्वपूर्ण है", why_title:"अधिकार जानना क्यों ज़रूरी है",
+    why1_t:"सुरक्षा", why1_d:"अधिकार तभी उपयोगी हैं जब आप जानते हैं कि वे मौजूद हैं — जागरूकता शोषण के विरुद्ध पहली रक्षा पंक्ति है।",
+    why2_t:"सहभागिता", why2_d:"एक जागरूक नागरिक लोकतंत्र, शासन और सार्वजनिक संस्थानों में सार्थक रूप से भाग ले सकता है।",
+    why3_t:"न्याय तक पहुँच", why3_d:"कहाँ जाना है यह जानना — कानूनी सहायता, उपभोक्ता मंच, साइबर अपराध पोर्टल — अधिकार को उपाय में बदल देता है।",
+    feat_eyebrow:"विशेष", feat_title:"प्रमुख मौलिक अधिकार", feat_btn:"सभी अधिकार देखें",
+    daily_eyebrow:"दैनिक अभ्यास", daily_title:"दैनिक जागरूकता चुनौती",
+    gov_eyebrow:"सरकारी संसाधन", gov_title:"प्रमुख सरकारी संसाधन",
+    how_eyebrow:"प्रक्रिया", how_title:"मंच कैसे काम करता है",
+    how1_t:"सीखें", how1_d:"अपने अधिकारों और कर्तव्यों की सरल व्याख्या पढ़ें।",
+    how2_t:"अभ्यास करें", how2_d:"प्रश्नोत्तरी और वास्तविक परिदृश्यों से स्वयं को परखें।",
+    how3_t:"पूछें", how3_d:"त्वरित, निर्देशित उत्तरों के लिए राइट्स असिस्टेंट का उपयोग करें।",
+    how4_t:"कार्य करें", how4_d:"अगला कदम उठाने के लिए सत्यापित कानूनी सहायता और सरकारी संसाधन खोजें।",
+    rights_eyebrow:"शैक्षिक पुस्तकालय", rights_title:"अपने अधिकार जानें", rights_sub:"भारत के संवैधानिक अधिकारों, कर्तव्यों और प्रमुख सुरक्षात्मक कानूनों की सरल व्याख्या। यह सामान्य कानूनी जानकारी है, पेशेवर कानूनी सलाह का विकल्प नहीं।",
+    quiz_eyebrow:"स्वयं को परखें", quiz_title:"अधिकार एवं संविधान प्रश्नोत्तरी", quiz_sub:"एक विषय चुनें, अपनी गति से उत्तर दें, और हर प्रश्न के बाद स्पष्टीकरण पाएं।",
+    scen_eyebrow:"आप क्या करेंगे?", scen_title:"वास्तविक जीवन के परिदृश्य", scen_sub:"वास्तविक परिस्थितियों से गुज़रें और जानें कि कौन से अधिकार और उपाय आप पर लागू होते हैं।",
+    mvf_eyebrow:"मिथक तोड़ना", mvf_title:"मिथक बनाम तथ्य", mvf_sub:"तय करें कि प्रत्येक कथन मिथक है या तथ्य।",
+    res_eyebrow:"निर्देशिका", res_title:"कानूनी सहायता एवं संसाधन खोजें", res_sub:"सत्यापित राष्ट्रीय और राज्य-स्तरीय सरकारी एवं कानूनी सहायता संसाधन। हम कभी संपर्क विवरण नहीं गढ़ते — यदि कुछ आधिकारिक रूप से पुष्ट नहीं है, तो हम स्पष्ट रूप से बताते हैं।",
+    asst_eyebrow:"निर्देशित चैट", asst_title:"राइट्स असिस्टेंट", asst_head:"राइट्स असिस्टेंट (डेमो मोड)", asst_send:"भेजें",
+    asst_disclaimer:"⚠️ यह सहायक केवल सामान्य कानूनी जानकारी देता है, पेशेवर कानूनी सलाह नहीं। यह वर्तमान में पूर्व-लिखित निर्देशित उत्तरों पर चलता है — यह किसी लाइव एआई मॉडल से जुड़ा नहीं है।",
+    asst_connect_t:"एक वास्तविक एआई मॉडल कनेक्ट करना",
+    asst_connect_d:"इसे लाइव एआई सहायक बनाने के लिए: 1) एक प्रदाता चुनें, 2) एपीआई कुंजी केवल सर्वर पर रखें, 3) एक सर्वर एंडपॉइंट बनाएं, 4) चैट यूआई को उस एंडपॉइंट से जोड़ें, 5) हर उत्तर में अस्वीकरण बनाए रखें।",
+    footer_about:"एक नागरिक-जागरूकता मंच जो भारत भर के लोगों को उनके संवैधानिक अधिकार समझने और विश्वसनीय सार्वजनिक संसाधन खोजने में मदद करता है।",
+    footer_h1:"परिचय", footer_about_link:"हमारे बारे में", footer_contact_link:"संपर्क करें",
+    footer_h2:"कानूनी", footer_privacy_link:"गोपनीयता नीति", footer_disclaimer_link:"अस्वीकरण",
+    footer_h3:"खोजें", footer_note:"सामान्य जागरूकता मंच — पेशेवर कानूनी सलाह का विकल्प नहीं।",
+  },
+  kn: {
+    brand:"ರೈಟ್ಸ್, ರೂಟ್ಸ್ ಅಂಡ್ ರಿಸೋರ್ಸಸ್", nav_home:"ಮುಖಪುಟ", nav_rights:"ನಿಮ್ಮ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ", nav_quiz:"ರಸಪ್ರಶ್ನೆ", nav_scenarios:"ಸನ್ನಿವೇಶಗಳು", nav_mvf:"ಮಿಥ್ಯೆ ಅಥವಾ ಸತ್ಯ", nav_resources:"ಕಾನೂನು ನೆರವು", nav_assistant:"ರೈಟ್ಸ್ ಅಸಿಸ್ಟೆಂಟ್",
+    hero_eyebrow:"ಭಾರತ · ಹಕ್ಕುಗಳು ಮತ್ತು ನಾಗರಿಕ ಅರಿವು", hero_title:"ನಿಮ್ಮ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ. ನಿಮ್ಮ ಶಕ್ತಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.", hero_sub:"ಪ್ರತಿ ಭಾರತೀಯರಿಗೆ ಸಂವಿಧಾನ, ಕಾನೂನು ಹಕ್ಕುಗಳು ಮತ್ತು ಸಹಾಯ ಎಲ್ಲಿ ಪಡೆಯಬೇಕು ಎಂಬುದನ್ನು ಅರ್ಥಮಾಡಿಸುವ ಉಚಿತ ವೇದಿಕೆ — ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ.", hero_btn1:"ಹಕ್ಕುಗಳನ್ನು ಅನ್ವೇಷಿಸಿ", hero_btn2:"ಕಲಿಕೆ ಆರಂಭಿಸಿ",
+    quick_eyebrow:"ಪ್ರಾರಂಭಿಸಿ", quick_title:"ತ್ವರಿತ ಪ್ರವೇಶ",
+    qa1_t:"ನಿಮ್ಮ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ", qa1_d:"ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ಕರ್ತವ್ಯಗಳು ಮತ್ತು ದೈನಂದಿನ ಕಾನೂನುಗಳ ಸರಳ ವಿವರಣೆ.",
+    qa2_t:"ನಿಮ್ಮ ಜ್ಞಾನ ಪರೀಕ್ಷಿಸಿ", qa2_d:"ತಕ್ಷಣದ ಪ್ರತಿಕ್ರಿಯೆ ಮತ್ತು ಅಂಕಗಳೊಂದಿಗೆ ಸಂವಾದಾತ್ಮಕ ರಸಪ್ರಶ್ನೆಗಳು.",
+    qa3_t:"ರೈಟ್ಸ್ ಅಸಿಸ್ಟೆಂಟ್ ಅನ್ನು ಕೇಳಿ", qa3_d:"ಸಾಮಾನ್ಯ ಕಾನೂನು ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ಮಾರ್ಗದರ್ಶಿತ ಚಾಟ್ ಸಹಾಯಕ.",
+    qa4_t:"ಕಾನೂನು ನೆರವು ಹುಡುಕಿ", qa4_d:"ನಿಮ್ಮ ಬಳಿ ಪರಿಶೀಲಿತ ಸರ್ಕಾರಿ ಮತ್ತು ಕಾನೂನು ನೆರವು ಸಂಪನ್ಮೂಲಗಳು.",
+    qa5_t:"ನೈಜ ಜೀವನದ ಸನ್ನಿವೇಶಗಳು", qa5_d:"\"ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?\" — ಸನ್ನಿವೇಶಗಳು ಮತ್ತು ಆಯ್ಕೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",
+    qa6_t:"ಮಿಥ್ಯೆ ಅಥವಾ ಸತ್ಯ", qa6_d:"ಭಾರತೀಯ ಕಾನೂನಿನ ಸಾಮಾನ್ಯ ತಪ್ಪುಕಲ್ಪನೆಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ.",
+    why_eyebrow:"ಇದು ಏಕೆ ಮುಖ್ಯ", why_title:"ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯುವುದು ಏಕೆ ಮುಖ್ಯ",
+    why1_t:"ರಕ್ಷಣೆ", why1_d:"ಹಕ್ಕುಗಳು ಇವೆ ಎಂದು ತಿಳಿದಾಗ ಮಾತ್ರ ಉಪಯುಕ್ತ — ಅರಿವೇ ಶೋಷಣೆ ವಿರುದ್ಧದ ಮೊದಲ ರಕ್ಷಣೆ.",
+    why2_t:"ಭಾಗವಹಿಸುವಿಕೆ", why2_d:"ಅರಿವುಳ್ಳ ನಾಗರಿಕ ಪ್ರಜಾಪ್ರಭುತ್ವ ಮತ್ತು ಆಡಳಿತದಲ್ಲಿ ಅರ್ಥಪೂರ್ಣವಾಗಿ ಭಾಗವಹಿಸಬಹುದು.",
+    why3_t:"ನ್ಯಾಯದ ಪ್ರವೇಶ", why3_d:"ಎಲ್ಲಿ ಹೋಗಬೇಕು ಎಂದು ತಿಳಿಯುವುದು ಹಕ್ಕನ್ನು ಪರಿಹಾರವಾಗಿ ಪರಿವರ್ತಿಸುತ್ತದೆ.",
+    feat_eyebrow:"ವಿಶೇಷ", feat_title:"ಪ್ರಮುಖ ಮೂಲಭೂತ ಹಕ್ಕುಗಳು", feat_btn:"ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ನೋಡಿ",
+    daily_eyebrow:"ದೈನಂದಿನ ಅಭ್ಯಾಸ", daily_title:"ದೈನಂದಿನ ಅರಿವಿನ ಸವಾಲು",
+    gov_eyebrow:"ಸರ್ಕಾರಿ ಸಂಪನ್ಮೂಲಗಳು", gov_title:"ಪ್ರಮುಖ ಸರ್ಕಾರಿ ಸಂಪನ್ಮೂಲಗಳು",
+    how_eyebrow:"ಪ್ರಕ್ರಿಯೆ", how_title:"ವೇದಿಕೆ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
+    how1_t:"ಕಲಿಯಿರಿ", how1_d:"ನಿಮ್ಮ ಹಕ್ಕುಗಳು ಮತ್ತು ಕರ್ತವ್ಯಗಳ ಸರಳ ವಿವರಣೆ ಓದಿ.",
+    how2_t:"ಅಭ್ಯಾಸ ಮಾಡಿ", how2_d:"ರಸಪ್ರಶ್ನೆ ಮತ್ತು ಸನ್ನಿವೇಶಗಳ ಮೂಲಕ ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ.",
+    how3_t:"ಕೇಳಿ", how3_d:"ತ್ವರಿತ ಉತ್ತರಗಳಿಗಾಗಿ ರೈಟ್ಸ್ ಅಸಿಸ್ಟೆಂಟ್ ಬಳಸಿ.",
+    how4_t:"ಕ್ರಮ ಕೈಗೊಳ್ಳಿ", how4_d:"ಮುಂದಿನ ಹೆಜ್ಜೆಗಾಗಿ ಪರಿಶೀಲಿತ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಹುಡುಕಿ.",
+    rights_eyebrow:"ಶೈಕ್ಷಣಿಕ ಗ್ರಂಥಾಲಯ", rights_title:"ನಿಮ್ಮ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ", rights_sub:"ಭಾರತದ ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳ ಸರಳ ವಿವರಣೆ. ಇದು ಸಾಮಾನ್ಯ ಮಾಹಿತಿ, ಕಾನೂನು ಸಲಹೆ ಅಲ್ಲ.",
+    quiz_eyebrow:"ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ", quiz_title:"ಹಕ್ಕುಗಳು ಮತ್ತು ಸಂವಿಧಾನ ರಸಪ್ರಶ್ನೆ", quiz_sub:"ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಉತ್ತರಿಸಿ.",
+    scen_eyebrow:"ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?", scen_title:"ನೈಜ ಜೀವನದ ಸನ್ನಿವೇಶಗಳು", scen_sub:"ನೈಜ ಸನ್ನಿವೇಶಗಳ ಮೂಲಕ ಹೋಗಿ.",
+    mvf_eyebrow:"ಮಿಥ್ಯೆ ಭೇದನೆ", mvf_title:"ಮಿಥ್ಯೆ ಅಥವಾ ಸತ್ಯ", mvf_sub:"ಪ್ರತಿ ಹೇಳಿಕೆ ಮಿಥ್ಯೆಯೋ ಸತ್ಯವೋ ನಿರ್ಧರಿಸಿ.",
+    res_eyebrow:"ಪಟ್ಟಿ", res_title:"ಕಾನೂನು ನೆರವು ಹುಡುಕಿ", res_sub:"ಪರಿಶೀಲಿತ ಸಂಪನ್ಮೂಲಗಳು. ನಾವು ಎಂದಿಗೂ ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಸೃಷ್ಟಿಸುವುದಿಲ್ಲ.",
+    asst_eyebrow:"ಮಾರ್ಗದರ್ಶಿತ ಚಾಟ್", asst_title:"ರೈಟ್ಸ್ ಅಸಿಸ್ಟೆಂಟ್", asst_head:"ರೈಟ್ಸ್ ಅಸಿಸ್ಟೆಂಟ್ (ಡೆಮೊ ಮೋಡ್)", asst_send:"ಕಳುಹಿಸಿ",
+    asst_disclaimer:"⚠️ ಇದು ಸಾಮಾನ್ಯ ಕಾನೂನು ಮಾಹಿತಿ ಮಾತ್ರ ನೀಡುತ್ತದೆ, ವೃತ್ತಿಪರ ಸಲಹೆ ಅಲ್ಲ. ಇದು ಪ್ರಸ್ತುತ ಪೂರ್ವ-ಬರೆದ ಉತ್ತರಗಳ ಮೇಲೆ ಚಲಿಸುತ್ತದೆ.",
+    asst_connect_t:"ನೈಜ ಎಐ ಮಾದರಿಯನ್ನು ಸಂಪರ್ಕಿಸುವುದು",
+    asst_connect_d:"ಇದನ್ನು ಲೈವ್ ಎಐ ಸಹಾಯಕವಾಗಿ ಪರಿವರ್ತಿಸಲು: ಒದಗಿಸುವವರನ್ನು ಆಯ್ಕೆಮಾಡಿ, API ಕೀಯನ್ನು ಸರ್ವರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರಿಸಿ, ಸರ್ವರ್ ಎಂಡ್‌ಪಾಯಿಂಟ್ ನಿರ್ಮಿಸಿ, ಚಾಟ್ ಯುಐ ಅದನ್ನು ಕರೆಯುವಂತೆ ಮಾಡಿ, ಪ್ರತಿ ಉತ್ತರದಲ್ಲಿ ಹಕ್ಕು ನಿರಾಕರಣೆ ಇರಿಸಿ.",
+    footer_about:"ಭಾರತದಾದ್ಯಂತ ಜನರಿಗೆ ಅವರ ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುವ ವೇದಿಕೆ.",
+    footer_h1:"ಬಗ್ಗೆ", footer_about_link:"ನಮ್ಮ ಬಗ್ಗೆ", footer_contact_link:"ಸಂಪರ್ಕಿಸಿ",
+    footer_h2:"ಕಾನೂನು", footer_privacy_link:"ಗೌಪ್ಯತಾ ನೀತಿ", footer_disclaimer_link:"ಹಕ್ಕು ನಿರಾಕರಣೆ",
+    footer_h3:"ಅನ್ವೇಷಿಸಿ", footer_note:"ಸಾಮಾನ್ಯ ಅರಿವಿನ ವೇದಿಕೆ — ವೃತ್ತಿಪರ ಕಾನೂನು ಸಲಹೆಯ ಬದಲಿಯಲ್ಲ.",
+  }
+};
+let currentLang = localStorage.getItem('rrr_lang') || 'en';
+
+/* ======================= STATE ======================= */
+let state = {
+  points: parseInt(localStorage.getItem('rrr_points')||'0',10),
+  badges: JSON.parse(localStorage.getItem('rrr_badges')||'[]'),
+  quizTopic: 'constitution',
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswered:false,
+  mvfIndex: 0,
+};
+
+function addPoints(n){ state.points += n; localStorage.setItem('rrr_points', state.points); document.getElementById('pointsDisplay').textContent = state.points; }
+
+/* ======================= ROUTER ======================= */
+function navigate(route){
+  document.querySelectorAll('[data-page]').forEach(p=>p.classList.add('hidden'));
+  const target = document.querySelector(`[data-page="${route}"]`);
+  if(target) target.classList.remove('hidden');
+  document.querySelectorAll('nav.links button').forEach(b=>b.classList.toggle('active', b.dataset.route===route));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(route==='rights') renderRights();
+  if(route==='quiz') renderQuiz();
+  if(route==='scenarios') renderScenarioList();
+  if(route==='mvf') renderMvf();
+  if(route==='resources') renderResources();
+  if(route==='assistant') initChat();
+}
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('[data-route]');
+  if(btn){ navigate(btn.dataset.route); }
+  const modalLink = e.target.closest('[data-modal]');
+  if(modalLink){ e.preventDefault(); openModal(modalLink.dataset.modal); }
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Enter' || e.key===' '){
+    const el = e.target.closest('.quick-card[role="button"]');
+    if(el){ e.preventDefault(); navigate(el.dataset.route); }
+  }
+});
+
+/* ======================= RENDER: HOME extras ======================= */
+function renderFeaturedRights(){
+  const feat = RIGHTS.filter(r=>['equality','freedom','remedies'].includes(r.id));
+  document.getElementById('featuredRights').innerHTML = feat.map(r=>`
+    <div class="card"><div class="icon-badge">⚖️</div><h3>${r.title}</h3><p>${r.body.slice(0,110)}…</p></div>
+  `).join('');
+}
+function renderFeaturedResources(){
+  const feat = RESOURCES.slice(0,4);
+  document.getElementById('featuredResources').innerHTML = feat.map(r=>`
+    <div class="card"><div class="icon-badge">🏛️</div><h3 style="font-size:.95rem;">${r.name}</h3><p>${r.desc.slice(0,80)}…</p><a href="${r.link}" target="_blank" rel="noopener">Visit site →</a></div>
+  `).join('');
+}
+const DAILY_Q = {q:'Which Article guarantees the Right to Constitutional Remedies?', opts:['Article 21','Article 32','Article 14'], answer:1, explain:'Article 32 lets you directly approach the Supreme Court to enforce fundamental rights.'};
+function renderDaily(){
+  document.getElementById('dailyQ').textContent = DAILY_Q.q;
+  const today = new Date().toDateString();
+  const answered = localStorage.getItem('rrr_daily_date')===today;
+  const opts = document.getElementById('dailyOpts');
+  const result = document.getElementById('dailyResult');
+  opts.innerHTML='';
+  DAILY_Q.opts.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className='chip'; b.textContent=o; b.style.cursor='pointer';
+    b.onclick=()=>{
+      if(localStorage.getItem('rrr_daily_date')===today) return;
+      localStorage.setItem('rrr_daily_date', today);
+      if(i===DAILY_Q.answer){ result.textContent='✅ Correct! '+DAILY_Q.explain; addPoints(5); checkBadges(); }
+      else{ result.textContent='❌ Not quite. '+DAILY_Q.explain; }
+      let streak = parseInt(localStorage.getItem('rrr_streak')||'0',10)+1;
+      localStorage.setItem('rrr_streak', streak);
+    };
+    opts.appendChild(b);
+  });
+  if(answered){ result.textContent = "You've completed today's challenge — come back tomorrow for a new one!"; }
+}
+
+/* ======================= RIGHTS PAGE ======================= */
+let rightsFilterActive='all';
+function renderRights(){
+  const filterBar = document.getElementById('rightsFilter');
+  filterBar.innerHTML = CATS.map(c=>`<button class="chip ${c.id===rightsFilterActive?'active':''}" data-cat="${c.id}">${c.label}</button>`).join('');
+  filterBar.querySelectorAll('button').forEach(b=>b.onclick=()=>{ rightsFilterActive=b.dataset.cat; renderRights(); });
+  const list = rightsFilterActive==='all' ? RIGHTS : RIGHTS.filter(r=>r.cat===rightsFilterActive);
+  document.getElementById('rightsList').innerHTML = list.map(r=>`
+    <details class="right-item">
+      <summary><span><span class="badge-cat">${CATS.find(c=>c.id===r.cat).label}</span>${r.title} <span style="color:var(--muted);font-weight:400;">(${r.articles})</span></span><span>▾</span></summary>
+      <div class="right-body">
+        <p>${r.body}</p>
+        <h4>Real-world example</h4><p>${r.examples}</p>
+        <h4>Why it matters</h4><p>${r.why}</p>
+        <h4>If this right is violated, you can consider</h4><p>${r.steps}</p>
+      </div>
+    </details>
+  `).join('');
+}
+
+/* ======================= QUIZ PAGE ======================= */
+function renderQuiz(){
+  const bar = document.getElementById('quizTopicBar');
+  bar.innerHTML = Object.keys(QUIZ_TOPICS).map(k=>`<button class="chip ${k===state.quizTopic?'active':''}" data-topic="${k}">${QUIZ_TOPICS[k].label}</button>`).join('');
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{ state.quizTopic=b.dataset.topic; state.quizIndex=0; state.quizScore=0; renderQuiz(); });
+  const topic = QUIZ_TOPICS[state.quizTopic];
+  const area = document.getElementById('quizArea');
+  if(state.quizIndex >= topic.questions.length){
+    area.innerHTML = `
+      <div class="quiz-box" style="text-align:center;">
+        <h2>🎉 Quiz Complete!</h2>
+        <p>You scored <strong>${state.quizScore} / ${topic.questions.length}</strong> on ${topic.label}.</p>
+        <button class="btn btn-primary" id="retryBtn">Retry Quiz</button>
+      </div>`;
+    document.getElementById('retryBtn').onclick=()=>{ state.quizIndex=0; state.quizScore=0; renderQuiz(); };
+    return;
+  }
+  const q = topic.questions[state.quizIndex];
+  state.quizAnswered=false;
+  area.innerHTML = `
+    <div class="quiz-box">
+      <div class="progress-bar"><div class="progress-fill" style="width:${(state.quizIndex/topic.questions.length)*100}%"></div></div>
+      <p style="color:var(--muted);font-size:.85rem;margin:0 0 6px;">Question ${state.quizIndex+1} of ${topic.questions.length}</p>
+      <h3 style="margin-top:0;">${q.q}</h3>
+      <div id="optsWrap">${q.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div id="explainWrap"></div>
+      <div style="text-align:right;margin-top:14px;"><button class="btn btn-primary hidden" id="nextBtn">Next →</button></div>
+    </div>`;
+  area.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.onclick=()=>{
+      if(state.quizAnswered) return;
+      state.quizAnswered=true;
+      const i = parseInt(btn.dataset.i,10);
+      area.querySelectorAll('.quiz-opt').forEach((b2,i2)=>{
+        if(i2===q.answer) b2.classList.add('correct');
+        else if(i2===i) b2.classList.add('wrong');
+      });
+      if(i===q.answer){ state.quizScore++; addPoints(10); checkBadges(); }
+      document.getElementById('explainWrap').innerHTML = `<div class="quiz-explain"><strong>${i===q.answer?'Correct! ':'Not quite. '}</strong>${q.explain}</div>`;
+      document.getElementById('nextBtn').classList.remove('hidden');
+    };
+  });
+  document.getElementById('nextBtn').onclick=()=>{ state.quizIndex++; renderQuiz(); };
+}
+
+/* ======================= SCENARIOS PAGE ======================= */
+function renderScenarioList(){
+  document.getElementById('scenarioList').innerHTML = SCENARIOS.map(s=>`
+    <div class="card quick-card" data-scenario="${s.id}"><div class="icon-badge">${s.icon}</div><h3>${s.title}</h3><p>Tap to explore this situation.</p></div>
+  `).join('');
+  document.getElementById('scenarioPlayer').innerHTML='';
+  document.querySelectorAll('[data-scenario]').forEach(el=>el.onclick=()=>playScenario(el.dataset.scenario));
+}
+function playScenario(id){
+  const sc = SCENARIOS.find(s=>s.id===id);
+  const step = sc.steps[0];
+  const player = document.getElementById('scenarioPlayer');
+  player.innerHTML = `
+    <div class="scenario-box">
+      <h3 style="margin-top:0;">${sc.icon} ${sc.title}</h3>
+      <p style="font-style:italic;">${step.situation}</p>
+      <div id="choiceWrap">${step.choices.map((c,i)=>`<button class="scenario-choice" data-i="${i}">${c.text}</button>`).join('')}</div>
+      <div id="scenarioFeedback"></div>
+    </div>`;
+  player.querySelectorAll('.scenario-choice').forEach(btn=>{
+    btn.onclick=()=>{
+      const i = parseInt(btn.dataset.i,10);
+      const c = step.choices[i];
+      player.querySelectorAll('.scenario-choice').forEach(b=>b.disabled=true);
+      document.getElementById('scenarioFeedback').innerHTML = `
+        <div class="quiz-explain" style="margin-top:16px;">
+          <strong>${c.rights? '✅ ':'ℹ️ '}</strong>${c.feedback}
+          ${c.rights?`<p style="margin:8px 0 0;font-weight:700;color:var(--teal);">Relevant: ${c.rights}</p>`:''}
+        </div>`;
+      if(c.rights){ addPoints(8); checkBadges(); }
+      player.scrollIntoView({behavior:'smooth'});
+    };
+  });
+  player.scrollIntoView({behavior:'smooth'});
+}
+
+/* ======================= MYTH VS FACT ======================= */
+function renderMvf(){
+  if(state.mvfIndex >= MVF.length){
+    document.getElementById('mvfCard').innerHTML = `<div class="mvf-statement">🎉 You've gone through all the statements!</div><button class="btn btn-primary" id="mvfRestart">Restart</button>`;
+    document.getElementById('mvfRestart').onclick=()=>{ state.mvfIndex=0; renderMvf(); };
+    return;
+  }
+  const item = MVF[state.mvfIndex];
+  document.getElementById('mvfCard').innerHTML = `
+    <p style="color:var(--muted);">Statement ${state.mvfIndex+1} of ${MVF.length}</p>
+    <div class="mvf-statement">"${item.statement}"</div>
+    <div class="mvf-btns">
+      <button class="mvf-btn myth" id="btnMyth">It's a Myth</button>
+      <button class="mvf-btn fact" id="btnFact">It's a Fact</button>
+    </div>
+    <div id="mvfResult"></div>`;
+  const handle = (choseFact)=>{
+    const correct = choseFact===item.isFact;
+    if(correct) addPoints(6);
+    document.getElementById('mvfResult').innerHTML = `
+      <div class="quiz-explain" style="margin-top:18px;text-align:left;">
+        <strong>${correct?'✅ Correct! ':'❌ Not quite. '}</strong>This is a <strong>${item.isFact?'FACT':'MYTH'}</strong>. ${item.explain}
+      </div>
+      <button class="btn btn-primary" id="mvfNext" style="margin-top:16px;">Next →</button>`;
+    document.getElementById('btnMyth').disabled=true; document.getElementById('btnFact').disabled=true;
+    document.getElementById('mvfNext').onclick=()=>{ state.mvfIndex++; checkBadges(); renderMvf(); };
+  };
+  document.getElementById('btnMyth').onclick=()=>handle(false);
+  document.getElementById('btnFact').onclick=()=>handle(true);
+}
+
+/* ======================= RESOURCES PAGE ======================= */
+function populateResourceFilters(){
+  const cats = ['All', ...new Set(RESOURCES.map(r=>r.cat))];
+  const states_ = ['All', ...new Set(RESOURCES.map(r=>r.state))];
+  document.getElementById('resCategory').innerHTML = cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+  document.getElementById('resState').innerHTML = states_.map(s=>`<option value="${s}">${s}</option>`).join('');
+}
+function renderResources(){
+  const search = (document.getElementById('resSearch').value||'').toLowerCase();
+  const cat = document.getElementById('resCategory').value||'All';
+  const st = document.getElementById('resState').value||'All';
+  const list = RESOURCES.filter(r=>
+    (cat==='All'||r.cat===cat) && (st==='All'||r.state===st) &&
+    (search===''|| r.name.toLowerCase().includes(search) || r.desc.toLowerCase().includes(search))
+  );
+  document.getElementById('resourceList').innerHTML = list.length ? list.map(r=>`
+    <div class="resource-card">
+      <span class="tag">${r.cat}</span><span class="tag">${r.state}</span>
+      <h3>${r.name}</h3>
+      <p>${r.desc}</p>
+      <p style="font-size:.82rem;color:var(--muted);"><strong>Eligibility:</strong> ${r.eligibility}</p>
+      ${r.phoneNote?`<p style="font-size:.85rem;font-weight:700;color:var(--teal);">${r.phoneNote}</p>`:''}
+      <a href="${r.link}" target="_blank" rel="noopener">Official website →</a>
+    </div>
+  `).join('') : `<p class="center-note">No resources match your filters.</p>`;
+}
+
+/* ======================= AI RIGHTS ASSISTANT (demo) ======================= */
+const CHAT_KB = [
+  {kw:['consumer','refund','defective','product'], a:"For consumer issues (defective products, refunds, deficient services), you can file a complaint with the National Consumer Helpline (1915) or online via the e-daakhil portal. Keep your bill/receipt as proof. This is general information, not legal advice."},
+  {kw:['cyber','scam','fraud','hack','otp'], a:"Report any cyber fraud or online scam immediately at cybercrime.gov.in or call the Cyber Crime Helpline 1930. Never share OTPs or passwords with anyone. Preserve screenshots and transaction IDs as evidence."},
+  {kw:['women','harassment','domestic','dowry'], a:"For issues affecting women — harassment, domestic violence, workplace issues — you can contact the Women Helpline (181), the National Commission for Women, or your workplace's Internal Complaints Committee under the POSH Act."},
+  {kw:['child','children','labour','school'], a:"For concerns about children — labour, abuse, education access — contact Childline (1098) or your local Child Welfare Committee. Article 21A guarantees free and compulsory education for children aged 6–14."},
+  {kw:['arrest','police','fir','detained'], a:"If arrested or detained, you have the right to know the grounds of arrest and to consult a lawyer of your choice (Article 22). Police must register an FIR for cognizable offences if you report one."},
+  {kw:['labour','wage','salary','employer','job'], a:"Labour rights, including minimum wages and safe working conditions, are now largely covered under India's four Labour Codes. You can approach your local Labour Commissioner's office for workplace disputes."},
+  {kw:['legal aid','lawyer','free legal'], a:"Free legal aid is available through NALSA, your State Legal Services Authority (SLSA) or District Legal Services Authority (DLSA) if you fall into an eligible category (e.g. limited income, SC/ST, women, children, persons with disabilities)."},
+];
+function botReply(msg){
+  const lower = msg.toLowerCase();
+  for(const entry of CHAT_KB){ if(entry.kw.some(k=>lower.includes(k))) return entry.a; }
+  return "I don't have a pre-written answer for that in this demo. Try asking about consumer rights, cyber safety, women's or children's rights, arrests/police, labour rights, or free legal aid. For anything outside these, please consult India Code (indiacode.nic.in) or a qualified legal professional — this assistant gives general information only, not legal advice.";
+}
+function initChat(){
+  const body = document.getElementById('chatBody');
+  if(body.dataset.inited) return;
+  body.dataset.inited='1';
+  body.innerHTML = `<div class="msg bot">Hi! I'm the Rights Assistant demo. Ask me about consumer rights, cyber safety, women's/children's rights, arrests, labour rights or legal aid.</div>`;
+  document.getElementById('chatNote').textContent = 'Demo mode — pre-written guided answers, not a live AI model. Not a substitute for professional legal advice.';
+  document.getElementById('chatSend').onclick=sendChat;
+  document.getElementById('chatInput').onkeydown=(e)=>{ if(e.key==='Enter') sendChat(); };
+}
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const val = input.value.trim();
+  if(!val) return;
+  const body = document.getElementById('chatBody');
+  body.insertAdjacentHTML('beforeend', `<div class="msg user">${escapeHtml(val)}</div>`);
+  input.value='';
+  body.scrollTop = body.scrollHeight;
+  setTimeout(()=>{
+    body.insertAdjacentHTML('beforeend', `<div class="msg bot">${escapeHtml(botReply(val))}</div>`);
+    body.scrollTop = body.scrollHeight;
+  }, 350);
+}
+function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+/* ======================= BADGES ======================= */
+const BADGE_DEFS = [
+  {id:'curious', emoji:'🔎', label:'Curious Mind', test:()=>state.points>=10},
+  {id:'quizzer', emoji:'🧠', label:'Quiz Taker', test:()=>state.points>=30},
+  {id:'scholar', emoji:'🎓', label:'Rights Scholar', test:()=>state.points>=60},
+  {id:'explorer', emoji:'🧭', label:'Scenario Explorer', test:()=>state.points>=90},
+];
+function checkBadges(){
+  let changed=false;
+  BADGE_DEFS.forEach(b=>{ if(b.test() && !state.badges.includes(b.id)){ state.badges.push(b.id); changed=true; } });
+  if(changed) localStorage.setItem('rrr_badges', JSON.stringify(state.badges));
+}
+
+/* ======================= MODALS ======================= */
+const MODAL_CONTENT = {
+  about:{title:'About Us', body:'Rights, Routes & Resources is a civic-awareness platform built to help people across India understand their constitutional rights, fundamental duties, and the official channels available for help. It is an educational resource, built and maintained independently, and is not affiliated with the Government of India.'},
+  contact:{title:'Contact', body:'This demo build does not yet have a live contact form or support inbox connected. If this platform is adopted further, email and anonymous feedback channels would be added here.'},
+  privacy:{title:'Privacy Policy', body:'This platform does not require account creation to access core content. Where an optional account system is used, only the minimum necessary data (bookmarks, quiz scores, learning progress) would be stored, never sold or shared with third parties. All data in this demo is stored locally in your browser only.'},
+  disclaimer:{title:'Disclaimer', body:'All content on this platform is general legal information for educational and awareness purposes only. It is not a substitute for professional legal advice from a qualified lawyer. Always verify current laws via official sources such as India Code (indiacode.nic.in) and consult a legal professional for advice on your specific situation.'},
+};
+function openModal(key){
+  const c = MODAL_CONTENT[key];
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <h3>${c.title}</h3>
+        <p style="color:var(--muted);font-size:.92rem;">${c.body}</p>
+        <button class="btn btn-primary" id="modalClose">Close</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').onclick=(e)=>{ if(e.target.id==='modalOverlay') closeModal(); };
+  document.getElementById('modalClose').onclick=closeModal;
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+
+/* ======================= i18n apply ======================= */
+function applyLang(){
+  const dict = I18N[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if(dict[key]) el.innerHTML = dict[key];
+  });
+  document.documentElement.lang = currentLang;
+  localStorage.setItem('rrr_lang', currentLang);
+}
+
+/* ======================= ACCESSIBILITY ======================= */
+let fontScale = parseFloat(localStorage.getItem('rrr_fontscale')||'1');
+document.documentElement.style.setProperty('--font-scale', fontScale);
+document.getElementById('fontIncrease').onclick=()=>{ fontScale=Math.min(1.4, fontScale+0.1); document.documentElement.style.setProperty('--font-scale', fontScale); localStorage.setItem('rrr_fontscale', fontScale); };
+document.getElementById('fontDecrease').onclick=()=>{ fontScale=Math.max(0.85, fontScale-0.1); document.documentElement.style.setProperty('--font-scale', fontScale); localStorage.setItem('rrr_fontscale', fontScale); };
+document.getElementById('contrastToggle').onclick=()=>{ document.body.classList.toggle('contrast'); localStorage.setItem('rrr_contrast', document.body.classList.contains('contrast')?'1':'0'); };
+if(localStorage.getItem('rrr_contrast')==='1') document.body.classList.add('contrast');
+
+document.getElementById('langSelect').value = currentLang;
+document.getElementById('langSelect').onchange=(e)=>{ currentLang=e.target.value; applyLang(); };
+
+/* ======================= search/filter listeners ======================= */
+document.getElementById('resSearch').addEventListener('input', renderResources);
+document.getElementById('resCategory').addEventListener('change', renderResources);
+document.getElementById('resState').addEventListener('change', renderResources);
+
+/* ======================= INIT ======================= */
+document.getElementById('pointsDisplay').textContent = state.points;
+populateResourceFilters();
+renderFeaturedRights();
+renderFeaturedResources();
+renderDaily();
+applyLang();
+navigate('home');
+</script>
+</body>
+</html>
